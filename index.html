@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CFE6F6">
+<title>Farobiy IT Academy: yo‘nalish tanlang va yoziling</title>
+<meta name="description" content="Farobiy IT Academy, Yunusobod. Yo‘nalishlar, dasturlar va Telegram orqali yozilish.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 24 11H8z' fill='%237CC3F5'/%3E%3Cpath d='M6 13h20l-6 11-4 7-4-7z' fill='%230A63C9'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js" async id="tgjs"></script>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="logo" href="#top" data-aria="home">
+    <svg viewBox="0 0 40 72" width="24" height="43" aria-hidden="true">
+      <path fill="#fff" d="M20 0 13 9l4 9h7z"/><path fill="#8CCBF6" d="M13 9 2 18h15z"/><path fill="#4AA5EE" d="m20 0 4 18h14l-9-11-3 1z"/>
+      <path fill="#2F8FE8" d="M1 21h13l-3 17z"/><path fill="#6DBBF5" d="M14 21h9l-3 51-9-34z"/><path fill="#0A63C9" d="M23 21h7l-1 24-9 27z"/><path fill="#08489C" d="M30 21h9l-10 24z"/>
+    </svg>
+    <span class="wm"><b>FAROBIY</b><i>IT ACADEMY</i></span>
+  </a>
+  <div class="top-r">
+    <a class="top-sign" href="#sign" data-t="navSign">Yozilish</a>
+    <div class="lang" role="group" data-aria="langLabel">
+      <button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-copy">
+    <h1 data-t="h1">Kasbning suv ostidagi qismini o‘rgatamiz</h1>
+    <p data-t="lead">Yunusoboddagi IT akademiya. Aysbergni tanlang: qancha chuqur bo‘lsa, kurs shuncha uzoq.</p>
+  </div>
+  <div class="sea">
+    <div class="bands" aria-hidden="true"></div>
+    <div class="wrap sea-in">
+      <canvas id="fleetC" aria-hidden="true"></canvas>
+      <div class="fleet" id="fleet" role="group" data-aria="fleet"></div>
+      <div class="readout" aria-live="polite">
+        <p class="r-name" id="rName"></p>
+        <p class="r-line" id="rLine"></p>
+        <a class="btn" href="#dive" data-t="see">Suv ostini ko‘rish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dive" id="dive">
+  <div class="dive-sky">
+    <div class="wrap">
+      <div class="tabs" id="tabs" role="group" data-aria="tabs"></div>
+      <div class="d-head">
+        <h2 id="dName"></h2>
+        <p id="dAbout"></p>
+      </div>
+    </div>
+  </div>
+  <div class="dive-body" id="diveBody">
+    <div class="wrap dive-grid">
+      <div class="d-berg"><canvas id="bergC" aria-hidden="true"></canvas></div>
+      <div class="d-tip"><h3 data-t="tipHead">Odamlar ko‘radigani</h3><p id="dTip"></p></div>
+      <div class="d-under">
+        <h3 data-t="underHead">Siz o‘rganadigani</h3>
+        <ol id="dTopics"></ol>
+      </div>
+      <div class="d-facts">
+        <h3 data-t="facts">Kurs haqida</h3>
+        <dl id="dFacts"></dl>
+        <a class="btn" href="#sign" id="dSign"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sign" id="sign">
+  <div class="wrap sign-grid">
+    <form id="form" novalidate>
+      <h2 data-t="formH">Yozilish</h2>
+      <p class="sub" data-t="formLead"></p>
+      <fieldset><legend data-t="fCourse">Yo‘nalish</legend><div class="opts" id="oCourse"></div></fieldset>
+      <fieldset><legend data-t="fTime">Sizga qulay vaqt</legend><div class="opts" id="oTime"></div><p class="note" data-t="timeNote"></p></fieldset>
+      <fieldset id="askBox"><legend id="askL"></legend><div class="opts" id="oAsk"></div><p class="note" id="askN" aria-live="polite" hidden></p></fieldset>
+      <div class="field">
+        <label for="name" data-t="fName">Ismingiz</label>
+        <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="nameErr">
+        <p class="err" id="nameErr" role="alert"></p>
+      </div>
+    </form>
+    <div class="out">
+      <h3 data-t="preview">@farobiy ga boradigan xabar</h3>
+      <div class="msg" id="msg"></div>
+      <button class="btn big" type="submit" form="form" id="send" data-t="send">Telegram’da ochish</button>
+      <div class="alt">
+        <button type="button" class="link" id="copy" data-t="copy">Matnni nusxalash</button>
+        <a class="link" href="tel:+998777773030">+998 77 777 30 30</a>
+      </div>
+      <p class="note" data-t="privacy"></p>
+      <p class="note" data-t="holiday"></p>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap more-grid">
+    <div class="qa">
+      <h2 data-t="qH">Ko‘p so‘raladigan narsalar</h2>
+      <div id="qs"></div>
+    </div>
+    <div class="back">
+      <h2 data-t="backH"></h2>
+      <p data-t="backP"></p>
+      <button type="button" class="btn dark" id="backB" data-t="backB"></button>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <h2 data-t="partH">Universitetlar bilan</h2>
+    <div class="part-grid">
+      <figure><img src="img/amity.webp" width="800" height="600" loading="lazy" data-alt="p2alt" alt=""><figcaption data-t="p2"></figcaption></figure>
+      <figure><img src="img/ttysi.webp" width="800" height="581" loading="lazy" data-alt="p1alt" alt=""><figcaption data-t="p1"></figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h2 data-t="addrH">Darslar shu yerda</h2>
+      <p class="addr" data-t="addr">Toshkent, Yunusobod, Iftixor 1/7</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://yandex.uz/maps/10335/tashkent/?ll=69.284322%2C41.347597&amp;mode=poi&amp;poi%5Bpoint%5D=69.284285%2C41.347581&amp;poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D221518050086&amp;z=17" data-t="map">Xaritada ochish</a>
+    </div>
+    <ul class="contacts">
+      <li><a href="tel:+998777773030">+998 77 777 30 30</a></li>
+      <li><a href="https://t.me/farobiy" data-tg>@farobiy</a></li>
+      <li><a href="https://t.me/farobiy_uz" data-tg data-t="channel">Telegram kanal</a></li>
+      <li><a href="https://instagram.com/farobiyuz/" target="_blank" rel="noopener" data-t="insta">Instagram</a></li>
+    </ul>
+    <p class="demo" data-t="demo"></p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden><span id="barName"></span><a class="btn" href="#sign" data-t="navSign">Yozilish</a></div>
+
+<script src="copy.js"></script>
+<script src="berg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
